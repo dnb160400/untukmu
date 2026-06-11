@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Sayang ❤️</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root { --primary: #ff4d6d; --gold: #ffd700; --dark: #0a0a14; --purple: #9b59b6; --cyan: #00d2ff; --green: #2ecc71; }
+
+body, html {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: var(--dark); color: white; overflow: hidden;
+}
+
+.bg-gradient {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(270deg, #0a0a14, #1a0a2e, #0f1a2e, #1a0d10);
+  background-size: 800% 800%;
+  animation: bgShift 14s ease infinite;
+}
+@keyframes bgShift {
+  0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+}
+
+#stars-container { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.star {
+  position: absolute; border-radius: 50%;
+  animation: twinkle var(--d) ease-in-out infinite alternate; opacity: 0;
+}
+@keyframes twinkle {
+  0%{opacity:0;transform:scale(0.4)} 100%{opacity:1;transform:scale(1.3)}
+}
+
+#particles-js { position: fixed; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+#photo-rain-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 3; pointer-events: none;
+}
+.falling-photo {
+  position: absolute; width: 150px; height: 150px;
+  border-radius: 18px; background-size: cover; background-position: center;
+  border: 3px solid rgba(255,255,255,0.85);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6), 0 0 20px rgba(255,77,109,0.5);
+  opacity: 0; animation: photoFall linear forwards;
+}
+@keyframes photoFall {
+  0%   { transform: translateY(-200px) rotate(var(--rot)); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(calc(var(--rot) + 15deg)); opacity: 0; }
+}
+
+.float-heart {
+  position: fixed; pointer-events: none; z-index: 4;
+  animation: floatUp var(--dur) linear forwards; bottom: -40px;
+}
+@keyframes floatUp {
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  10%{opacity:1} 90%{opacity:1}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.confetti-piece {
+  position: fixed; z-index: 999;
+  animation: confettiFall var(--cf) linear forwards; top: -20px;
+}
+@keyframes confettiFall {
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+.overlay {
+  position: relative; z-index: 10;
+  height: 100vh; display: flex;
+  justify-content: center; align-items: center;
+  background: radial-gradient(circle, rgba(10,10,20,0.3) 0%, rgba(10,10,20,0.75) 100%);
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  padding: 35px 30px; border-radius: 28px;
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: center; max-width: 420px; width: 88%;
+  display: none; position: relative;
+  box-shadow: 0 0 50px rgba(255,77,109,0.15), inset 0 0 30px rgba(255,255,255,0.03);
+}
+.card.active { display: block; }
+.card::before {
+  content:''; position:absolute; inset:-2px;
+  border-radius: 30px; z-index:-1;
+  background: linear-gradient(135deg, var(--primary), var(--purple), var(--cyan), var(--gold));
+  opacity: 0.5; filter: blur(4px);
+  animation: borderSpin 4s linear infinite;
+}
+@keyframes borderSpin {
+  0%{filter:blur(4px) hue-rotate(0deg)} 100%{filter:blur(4px) hue-rotate(360deg)}
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive; font-size: 3.2rem; margin: 10px 0;
+  background: linear-gradient(135deg, var(--gold), var(--primary), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: rainbowTitle 3s ease infinite;
+}
+@keyframes rainbowTitle {
+  0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)}
+}
+h2 {
+  font-size: 1.4rem; margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--cyan), var(--primary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+p { font-size: 0.95rem; color: rgba(255,255,255,0.8); margin: 6px 0; }
+
+input[type=text], input[type=password] {
+  padding: 13px 20px; border-radius: 50px;
+  border: 2px solid rgba(255,77,109,0.5);
+  background: rgba(255,255,255,0.1);
+  color: white; font-family: 'Poppins', sans-serif;
+  font-size: 1rem; text-align: center;
+  letter-spacing: 3px; outline: none; width: 82%; transition: 0.3s;
+}
+input::placeholder { color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+input:focus { border-color: var(--primary); box-shadow: 0 0 20px rgba(255,77,109,0.5); }
+
+button {
+  background: linear-gradient(135deg, var(--primary), var(--purple));
+  color: white; border: none;
+  padding: 13px 28px; border-radius: 50px;
+  font-weight: 700; font-size: 1rem;
+  cursor: pointer; transition: 0.3s; letter-spacing: 0.5px;
+  box-shadow: 0 6px 20px rgba(255,77,109,0.4);
+}
+button:hover { transform: scale(1.08); box-shadow: 0 10px 30px rgba(255,77,109,0.5); }
+button:active { transform: scale(0.96); }
+
+/* GAME AREA - KUNCI PENTING */
+#game-area {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  margin: 10px 0;
+  overflow: visible;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px dashed rgba(255,255,255,0.2);
+}
+
+/* TOMBOL LARI - pakai left/top, bukan transform */
+#btn-escape {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease, top 0.15s ease;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.wa-btn {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  text-decoration: none; color: white; display: inline-block;
+  margin-top: 18px; padding: 13px 28px; border-radius: 50px;
+  font-weight: bold; font-size: 1rem;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.4); transition: 0.3s;
+}
+.wa-btn:hover { transform: scale(1.06); }
+
+#typed-text {
+  font-style: italic; min-height: 60px; line-height: 1.8;
+  font-size: 1rem; text-shadow: 1px 1px 8px rgba(255,77,109,0.4);
+  max-height: 200px; overflow-y: auto; padding: 0 4px;
+}
+#typed-text::-webkit-scrollbar { width: 4px; }
+#typed-text::-webkit-scrollbar-thumb { background: rgba(255,77,109,0.5); border-radius: 10px; }
+
+#hint {
+  font-size: 0.9rem; color: var(--gold); font-weight: bold;
+  min-height: 25px; margin-top: 8px;
+  animation: pulseHint 1s ease infinite alternate;
+}
+@keyframes pulseHint { 0%{opacity:0.6} 100%{opacity:1} }
+
+.rainbow-bar {
+  width: 100%; height: 4px; border-radius: 10px; margin: 12px 0;
+  background: linear-gradient(90deg, var(--primary), var(--gold), var(--green), var(--cyan), var(--purple));
+  background-size: 200%; animation: slideColor 2s linear infinite;
+}
+@keyframes slideColor { 0%{background-position:0%} 100%{background-position:200%} }
+
+.lock-anim { font-size: 3rem; display: block; animation: lockBounce 1s ease infinite alternate; }
+@keyframes lockBounce {
+  0%{transform:translateY(0) scale(1)} 100%{transform:translateY(-8px) scale(1.1)}
+}
+
+#final-heart { font-size: 4.5rem; display: block; animation: heartPump 0.8s ease infinite alternate; }
+@keyframes heartPump {
+  0%{transform:scale(1)} 100%{transform:scale(1.2) rotate(5deg)}
+}
+
+.dots { display:flex; gap:8px; justify-content:center; margin-top:14px; }
+.dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.25); transition:0.3s; }
+.dot.on { background:var(--primary); transform:scale(1.4); box-shadow:0 0 8px var(--primary); }
+
+#music-note {
+  position: fixed; top: 16px; right: 18px; z-index: 999;
+  font-size: 1.4rem; opacity: 0; transition: opacity 0.5s;
+  animation: noteFloat 1.5s ease infinite;
+}
+@keyframes noteFloat {
+  0%{transform:translateY(0) rotate(-10deg)}
+  50%{transform:translateY(-6px) rotate(10deg)}
+  100%{transform:translateY(0) rotate(-10deg)}
+}
+
+@keyframes wobble {
+  0%{transform:rotate(0)} 20%{transform:rotate(-6deg) scale(1.1)}
+  40%{transform:rotate(6deg) scale(1.1)} 60%{transform:rotate(-4deg)}
+  100%{transform:rotate(0)}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div id="stars-container"></div>
+<div id="particles-js"></div>
+<div id="photo-rain-container"></div>
+<div id="music-note">🎵</div>
+
+<div class="overlay">
+
+  <!-- STEP 1: PASSWORD -->
+  <div id="step-pass" class="card active animate__animated animate__fadeInDown">
+    <span class="lock-anim">🔐</span>
+    <h2>Access Denied</h2>
+    <p>Masukkan kata sandi rahasia kita...</p>
+    <br>
+    <input type="password" id="pass-input" placeholder="Tanggal jadian kita..." maxlength="10">
+    <br><br>
+    <button onclick="checkPass()">🔓 Unlock Love</button>
+    <div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+  </div>
+
+  <!-- STEP 2: GAME TOMBOL LARI -->
+  <div id="step-escape" class="card animate__animated">
+    <div style="font-size:2.2rem;animation:heartPump 1s ease infinite alternate">🎁</div>
+    <h2>Halo Sayang! ❤️</h2>
+    <p>Coba klik tombol di bawah ini kalau bisa!</p>
+
+    <!-- AREA GAME TOMBOL LARI -->
+    <div id="game-area">
+      <button id="btn-escape">Klik Aku 🎁</button>
+    </div>
+
+    <p id="hint">Siapkan jarimu... 👀</p>
+    <div class="rainbow-bar"></div>
+    <div class="dots"><div class="dot"></div><div class="dot on"></div><div class="dot"></div></div>
+  </div>
+
+  <!-- STEP 3: FINAL -->
+  <div id="step-final" class="card animate__animated">
+    <span id="final-heart">💖</span>
+    <h1>Happy 2026!</h1>
+    <div class="rainbow-bar"></div>
+    <p id="typed-text"></p>
+    <div class="rainbow-bar"></div>
+    <audio id="bg-music" loop>
+      <source src="Cinta Terbaik Cassandra Pop Punk Cover by Boedak Korporat.mp3" type="audio/mpeg">
+    </audio>
+    <a id="wa-link" href="#" target="_blank" class="wa-btn">Kirim Pelukan ke WA 📱</a>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot on"></div></div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+const KATA_SANDI = "532025";
+const NOMOR_WA = "62895412276357";
+const PHOTO_URLS = Array.from({length:5},(_,i)=>`images/${i+1}.jpg`);
+
+/* ── STARS ── */
+const sc = document.getElementById('stars-container');
+for(let i=0;i<130;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()*3+0.8;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:hsl(${Math.random()*360},80%,88%);--d:${(Math.random()*3+1).toFixed(1)}s;animation-delay:${(Math.random()*4).toFixed(1)}s`;
+  sc.appendChild(s);
+}
+
+/* ── PARTICLES ── */
+function loadParticles(num, speed){
+  particlesJS("particles-js",{
+    particles:{
+      number:{value:num},
+      color:{value:["#ff4d6d","#ffd700","#ffffff","#00d2ff","#9b59b6"]},
+      shape:{type:"circle"},
+      size:{value:3,random:true},
+      opacity:{value:0.6,random:true},
+      move:{enable:true,speed:speed,direction:"none",out_mode:"out"}
+    }
+  });
+}
+loadParticles(40, 1.2);
+
+/* ── PASSWORD ── */
+function checkPass(){
+  const inp=document.getElementById('pass-input');
+  const val=inp.value.trim();
+  if(val===KATA_SANDI){
+    showConfetti(50);
+    inp.style.boxShadow='0 0 30px rgba(46,204,113,0.8)';
+    setTimeout(()=>nextStep('step-pass','step-escape'),600);
+  } else {
+    inp.style.animation='wobble 0.5s ease';
+    inp.style.borderColor='#e74c3c';
+    inp.style.boxShadow='0 0 20px rgba(231,76,60,0.6)';
+    setTimeout(()=>{inp.style.animation='';inp.style.borderColor='';inp.style.boxShadow='';},600);
+    inp.value='';
+    Swal.fire({icon:'error',title:'Salah!',text:'Masa lupa sih? 🙈',confirmButtonColor:'#ff4d6d',background:'#1a1a2e',color:'white'});
+  }
+}
+document.getElementById('pass-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkPass()});
+
+/* ── NEXT STEP ── */
+function nextStep(current, next){
+  const el=document.getElementById(current);
+  el.classList.add('animate__fadeOut');
+  setTimeout(()=>{
+    el.classList.remove('active','animate__fadeOut');
+    el.style.display='none';
+    const n=document.getElementById(next);
+    n.style.display='block';
+    n.classList.add('active','animate__zoomIn');
+  },500);
+}
+
+/* ── GAME TOMBOL LARI ── */
+let escapeCount = 0;
+const maxEscapes = 5;
+const btnEscape = document.getElementById('btn-escape');
+const hint = document.getElementById('hint');
+const phrases = ["Eits! 😜", "Gak kena! 😋", "Ayo kejar! 🏃", "Hampir dapet! 🤏", "Oke, terakhir! 😤"];
+
+btnEscape.addEventListener('mousemove', function(){
+  if(escapeCount >= maxEscapes) return;
+
+  const card = document.getElementById('step-escape');
+  const area = document.getElementById('game-area');
+  const areaRect = area.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const bW = btnEscape.offsetWidth;
+  const bH = btnEscape.offsetHeight;
+
+  // Area lari = seluruh card, posisi relatif ke game-area
+  const rangeX = cardRect.width - bW - 20;
+  const rangeY = cardRect.height - bH - 20;
+  const offsetX = cardRect.left - areaRect.left;
+  const offsetY = cardRect.top - areaRect.top;
+
+  const newLeft = offsetX + Math.max(0, Math.random() * rangeX);
+  const newTop  = offsetY + Math.max(0, Math.random() * rangeY);
+
+  btnEscape.style.transform = 'none';
+  btnEscape.style.left = newLeft + 'px';
+  btnEscape.style.top  = newTop  + 'px';
+
+  hint.textContent = phrases[Math.min(escapeCount, phrases.length-1)];
+  escapeCount++;
+
+  if(escapeCount >= maxEscapes){
+    setTimeout(()=>{
+      const aW = area.offsetWidth;
+      const aH = area.offsetHeight;
+      btnEscape.style.left = ((aW - bW) / 2) + 'px';
+      btnEscape.style.top  = ((aH - bH) / 2) + 'px';
+      btnEscape.style.background = 'linear-gradient(135deg,#2ecc71,#00bcd4)';
+      btnEscape.textContent = 'Klik Sekarang! ❤️';
+      hint.textContent = 'Janji gak lari lagi. 💖';
+    }, 300);
+  }
+});
+
+btnEscape.addEventListener('click', function(){
+  if(escapeCount < maxEscapes){
+    // Kalau diklik sebelum selesai, tetap lanjut tapi muncul teks dulu
+    hint.textContent = 'Haha curang! Oke lanjut... 😄';
+    escapeCount = maxEscapes;
+    return;
+  }
+  startMusic();
+  showConfetti(100);
+  nextStep('step-escape','step-final');
+  setTimeout(()=>{ startFinalEffect(); startHeartRain(); }, 500);
+});
+
+/* ── MUSIC ── */
+function startMusic(){
+  const music = document.getElementById('bg-music');
+  music.volume = 0.4;
+  music.play().catch(()=>{});
+  document.getElementById('music-note').style.opacity = '1';
+}
+
+/* ── FINAL EFFECT ── */
+function startFinalEffect(){
+  const text = "Tahun 2024 adalah awal kita bertemu masih belum mengenal satu sama lain dan hanya sekedar teman, Tahun 2025 adalah awal dari perjalanan kita dimulai karna disinilah kita berusaha saling mengerti dan ini adalah tahun yang terbaik bagiku karna ada kamu disisiku. Di 2026 ini, aku ingin kita terus bersama, tertawa bersama, dan saling mencintai lebih dalam lagi. Selamat Tahun Baru, Sayang! I LOVE YOU SO MUCH ✨❤️";
+  let i = 0;
+  const target = document.getElementById('typed-text');
+  function type(){
+    if(i < text.length){
+      target.innerHTML += text.charAt(i);
+      target.scrollTop = target.scrollHeight;
+      i++; setTimeout(type, 45);
+    }
+  }
+  type();
+  document.getElementById('wa-link').href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent('Happy New Year sayang! ❤️')}`;
+  loadParticles(100, 5);
+  startPhotoRain();
+}
+
+/* ── PHOTO RAIN ── */
+function startPhotoRain(){
+  const container = document.getElementById('photo-rain-container');
+  setInterval(()=>{
+    const url = PHOTO_URLS[Math.floor(Math.random()*PHOTO_URLS.length)];
+    const photo = document.createElement('div');
+    photo.className = 'falling-photo';
+    const rot = (Math.random()-0.5)*20;
+    photo.style.cssText = `background-image:url('${url}');left:${Math.random()*85}vw;animation-duration:${Math.random()*3+4}s;--rot:${rot}deg`;
+    container.appendChild(photo);
+    setTimeout(()=>photo.remove(), 7500);
+  }, 600);
+}
+
+/* ── HEART RAIN ── */
+function startHeartRain(){
+  const hearts = ['❤️','💕','💗','💓','💞','💝','🌸','✨','💫','⭐','🥰'];
+  setInterval(()=>{
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.cssText += `left:${Math.random()*100}vw;font-size:${1+Math.random()*1.4}rem;--dur:${3+Math.random()*3}s`;
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 6500);
+  }, 250);
+}
+
+/* ── CONFETTI ── */
+const CC = ['#ff4d6d','#ffd700','#00d2ff','#9b59b6','#2ecc71','#ff9800','#ff6b6b'];
+function showConfetti(n){
+  for(let i=0;i<n;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    const sz = 6+Math.random()*10;
+    c.style.cssText = `left:${Math.random()*100}vw;width:${sz}px;height:${sz}px;background:${CC[Math.floor(Math.random()*CC.length)]};border-radius:${Math.random()>.5?'50%':'3px'};--cf:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 3500);
+  }
+}
+
+/* ── HEART CYCLE ── */
+const heartList = ['💖','💝','💗','💓','💞','❤️','🧡','💛','💚','💙','💜'];
+let hIdx = 0;
+setInterval(()=>{
+  const h = document.getElementById('final-heart');
+  if(h){ h.textContent = heartList[hIdx % heartList.length]; hIdx++; }
+}, 800);
+</script>
+</body>
+</html>
