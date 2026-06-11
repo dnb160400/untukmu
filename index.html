@@ -239,12 +239,12 @@ button:active { transform: scale(0.96); }
   <!-- STEP 1: PASSWORD -->
   <div id="step-pass" class="card active animate__animated animate__fadeInDown">
     <span class="lock-anim">🔐</span>
-    <h2>Access Denied</h2>
-    <p>Masukkan kata sandi rahasia kita...</p>
+    <h2>🌷Di balik kunci ini tersimpan tawa, doa dan Harapan</h2>
+    <p>🌙 Satu kata sandi, sejuta cerita...</p>
     <br>
-    <input type="password" id="pass-input" placeholder="Tanggal jadian kita..." maxlength="10">
+    <input type="password" id="pass-input" placeholder="TT/BB/TTTT ✨" maxlength="10">
     <br><br>
-    <button onclick="checkPass()">🔓 Unlock Love</button>
+    <button onclick="checkPass()">🗝️ The Key to Love 💖</button>
     <div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
   </div>
 
@@ -267,7 +267,7 @@ button:active { transform: scale(0.96); }
   <!-- STEP 3: FINAL -->
   <div id="step-final" class="card animate__animated">
     <span id="final-heart">💖</span>
-    <h1>Happy 2026!</h1>
+    <h1>✨ Our Story in 2026 ✨</h1>
     <div class="rainbow-bar"></div>
     <p id="typed-text"></p>
     <div class="rainbow-bar"></div>
@@ -284,9 +284,9 @@ button:active { transform: scale(0.96); }
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-const KATA_SANDI = "532025";
-const NOMOR_WA = "62895412276357";
-const PHOTO_URLS = Array.from({length:5},(_,i)=>`images/${i+1}.jpg`);
+const KATA_SANDI = "170925";
+const NOMOR_WA = "622310700337";
+const PHOTO_URLS = Array.from({length:14},(_,i)=>`images/${i+1}.jpeg`);
 
 /* ── STARS ── */
 const sc = document.getElementById('stars-container');
@@ -414,7 +414,7 @@ function startMusic(){
 
 /* ── FINAL EFFECT ── */
 function startFinalEffect(){
-  const text = "Tahun 2024 adalah awal kita bertemu masih belum mengenal satu sama lain dan hanya sekedar teman, Tahun 2025 adalah awal dari perjalanan kita dimulai karna disinilah kita berusaha saling mengerti dan ini adalah tahun yang terbaik bagiku karna ada kamu disisiku. Di 2026 ini, aku ingin kita terus bersama, tertawa bersama, dan saling mencintai lebih dalam lagi. Selamat Tahun Baru, Sayang! I LOVE YOU SO MUCH ✨❤️";
+  const text = "2025 menjadi awal pertemuan kita, dua hati yang masih asing dan hanya berjarak sebagai teman jauh. Namun waktu membawa kita untuk saling memahami, hingga semuanya terasa begitu berarti karena kehadiranmu. Di 2025 sampai saat ini, aku ingin kita tetap berjalan beriringan, tertawa bersama, dan terus saling melengkapi. I LOVE YOU ❤️✨ ✨❤️";
   let i = 0;
   const target = document.getElementById('typed-text');
   function type(){
@@ -425,7 +425,7 @@ function startFinalEffect(){
     }
   }
   type();
-  document.getElementById('wa-link').href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent('Happy New Year sayang! ❤️')}`;
+  document.getElementById('wa-link').href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent('Sayang Banget! ❤️')}`;
   loadParticles(100, 5);
   startPhotoRain();
 }
